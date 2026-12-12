@@ -103,9 +103,12 @@ nav.solid .nav-right{margin-top:0}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* intro */
 #about{background:var(--mist)}
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end}
-.intro h2{grid-column:1/-1;max-width:1100px}
-@media(max-width:800px){.intro{grid-template-columns:1fr}}
+.intro-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.intro-head{font-size:clamp(34px,4.6vw,78px);max-width:640px}
+.intro-aside{border-left:1px solid rgba(7,57,118,.16);padding-left:clamp(26px,3vw,48px);display:flex;flex-direction:column;gap:24px;padding-top:6px}
+.intro-aside .eye{margin-bottom:0}
+.intro-aside p{opacity:.8;max-width:460px}
+@media(max-width:800px){.intro-grid{grid-template-columns:1fr;gap:34px}.intro-aside{border-left:0;padding-left:0;border-top:1px solid rgba(7,57,118,.16);padding-top:28px}}
 /* template scroll section */
 .scroll-section{position:relative;width:100%;background:#fff}
 .scroll-wrapper{width:100%;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:5vw;padding:6vw 8vw;background:#fff}
@@ -229,10 +232,15 @@ details p{padding:0 0 28px;max-width:700px;opacity:.8}
 <div class="mq" aria-hidden="true"><div>From source to soul<i>●</i>Devine Cares for You<i>●</i>Prepared still water<i>●</i>From source to soul<i>●</i>Devine Cares for You<i>●</i>Prepared still water<i>●</i></div></div>
 
 <section class="pad intro" id="about">
-<div class="eye" style="grid-column:1/-1;margin:0"><b>01</b><span data-split>A little more meaning in every moment</span></div>
-<h2><span class="ln" data-split>Water is essential.</span><span class="ln" data-split>How we share it <em>matters.</em></span></h2>
+<div class="intro-grid">
+<h2 class="intro-head"><span class="ln" data-split>Water is essential.</span><span class="ln" data-split>How we share it <em>matters.</em></span></h2>
+<div class="intro-aside">
+<div class="eye"><b>01</b><span data-split>A little more meaning in every moment</span></div>
 <p data-r>Some things are part of every day. Water is one of them. At Devine Water, we believe everyday essentials deserve thoughtful attention. That's why our brand brings together prepared still water, considered presentation and a philosophy rooted in care.</p>
-<div data-r><p>Whether you're starting your morning, sharing a meal or taking a moment to recharge, Devine Water is here to be part of life's everyday moments.</p><div class="btns"><a class="btn" href="#story">Discover our story</a></div></div>
+<p data-r>Whether you're starting your morning, sharing a meal or taking a moment to recharge, Devine Water is here to be part of life's everyday moments.</p>
+<div class="btns" data-r><a class="btn" href="#story">Discover our story</a></div>
+</div>
+</div>
 </section>
 
 <!-- TEMPLATE SECTION: pinned frame-sequence story -->
