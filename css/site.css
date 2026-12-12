@@ -206,9 +206,7 @@ details p{padding:0 0 28px;max-width:700px;opacity:.8}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 @media(prefers-reduced-motion:reduce){.mq div,.wv svg{animation:none}html{scroll-behavior:auto}}
 .ph.has-img{background-size:cover!important;background-position:center!important;background-repeat:no-repeat;border:0!important;overflow:hidden}.ph.has-img::after{display:none}
-/* ===== parallax water-drops (global decorative layer) ===== */
-#drops{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
-.drop{position:absolute;opacity:.5;filter:drop-shadow(0 14px 18px rgba(7,57,118,.18));will-change:transform}
-.drop svg{display:block;width:100%;height:100%}
-.drop.navy{color:var(--navy)}
-.drop.sky{color:var(--sky)}
+/* ===== parallax water-drops (embedded in page content, not fixed) ===== */
+.drop-field{position:relative;overflow:hidden}
+.drop{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 12px 16px rgba(7,57,118,.28));will-change:transform}
+.drop svg{display:block;width:100%;height:100%;overflow:visible}

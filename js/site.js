@@ -71,15 +71,14 @@ $("[data-r]").forEach(el=>{if(rm)return;gsap.fromTo(el,{y:60,autoAlpha:0},{y:0,a
 $(".card").forEach((c,i)=>{if(rm)return;gsap.fromTo(c,{y:80,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:"power3.out",delay:(i%3)*.1,clearProps:"transform,opacity,visibility",scrollTrigger:ST(c,"top 94%")})});
 $(".xcard").forEach((c,i)=>{if(rm)return;gsap.fromTo(c,{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:"power3.out",delay:(i%3)*.08,clearProps:"transform,opacity,visibility",scrollTrigger:ST(c,"top 94%")})});
 
-/* ===== parallax water-drops ===== */
+/* ===== parallax water-drops: each drifts at its own depth as ITS section scrolls through view ===== */
 (function drops(){
-const list=$("#drops .drop");if(!list.length)return;
+const list=$(".drop");if(!list.length||rm)return;
 list.forEach(d=>{
  const speed=parseFloat(d.dataset.speed||"1");
- if(!rm){
-  gsap.to(d,{yPercent:-130*speed,rotation:speed*22,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1}});
-  gsap.to(d,{y:"+=16",x:"+=8",duration:2.4+speed,repeat:-1,yoyo:true,ease:"sine.inOut",delay:speed*.4});
- }
+ const host=d.closest("section,header,footer")||d.parentElement;
+ gsap.fromTo(d,{y:70*speed,rotation:-speed*8},{y:-70*speed,rotation:speed*8,ease:"none",scrollTrigger:{trigger:host,start:"top bottom",end:"bottom top",scrub:.4}});
+ gsap.to(d,{x:"+=10",duration:2.6+speed,repeat:-1,yoyo:true,ease:"sine.inOut",delay:speed*.3});
 });
 })();
 
