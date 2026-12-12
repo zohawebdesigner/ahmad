@@ -4,16 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact – Devine Water</title>
-<meta name="claude:search" content="Contact page for Devine Water: how to get in touch, business enquiries, and frequently asked questions.">
+<meta name="claude:search" content="Contact and enquiry page for Devine Water: a direct enquiry form for home orders, business and wholesale enquiries, plus direct contact details and service area.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/main.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
 <canvas id="fx"></canvas>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="dropGrad" x1="25%" y1="0%" x2="75%" y2="100%">
@@ -30,11 +29,6 @@
 </g>
 </defs>
 </svg>
-<div class="drop navy" style="top:38%;left:6%;width:40px;height:54px" data-speed="1.3"><svg viewBox="0 0 64 88" fill="currentColor"><path d="M32 2C20 24 6 42 6 59a26 26 0 0 0 52 0c0-17-14-35-26-57Z"/></svg></div>
-<div class="drop sky" style="top:62%;right:16%;width:32px;height:44px" data-speed="1.1"><svg viewBox="0 0 64 88" fill="currentColor"><path d="M32 2C20 24 6 42 6 59a26 26 0 0 0 52 0c0-17-14-35-26-57Z"/></svg></div>
-<div class="drop navy" style="top:82%;left:30%;width:22px;height:30px" data-speed=".7"><svg viewBox="0 0 64 88" fill="currentColor"><path d="M32 2C20 24 6 42 6 59a26 26 0 0 0 52 0c0-17-14-35-26-57Z"/></svg></div>
-</div>
-
 <nav id="nav">
 <div class="nav-solid" aria-hidden="true"></div>
 <svg class="nav-wave" viewBox="0 0 1332 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0,-62 C40.0,-56.7 159.8,-40.7 240,-30 C320.2,-19.3 407.5,-9.8 481,2 C554.5,13.8 614.3,25.3 681,41 C747.7,56.7 814.3,83.5 881,96 C947.7,108.5 1022.7,114.8 1081,116 C1139.3,117.2 1189.2,109.3 1231,103 C1272.8,96.7 1315.2,82.2 1332,78 L1332,0 L0,0 Z"/></svg>
@@ -43,72 +37,101 @@
 <img src="image.png" alt="Devine Water – Prepared Water" class="logo-nav logo-nav--white">
 </a>
 <div class="nav-right">
-<ul><li><a href="story.html">Our Story</a></li><li><a href="water.html">Our Water</a></li><li><a href="cares.html">Devine Cares</a></li><li><a href="wholesale.html">Wholesale</a></li></ul>
+<ul><li><a href="about.html">Our Story</a></li><li><a href="products.html">Our Water</a></li><li><a href="partner.html">Wholesale</a></li></ul>
 <a class="nav-icon" href="contact.html" aria-label="Contact Devine Water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M4 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></a>
+<button class="hburger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
 </div>
 </div>
 </nav>
 
-<header class="page-hero">
-<div class="eye"><span>Get in touch</span></div>
-<div class="zoom-stage"><h2 class="zoom-word">LET'S START<br>A <em>CONVERSATION.</em></h2></div>
-<p class="sub">Whether you're ordering for home, sourcing for your business or exploring a distribution opportunity, we'd love to hear from you.</p>
-<svg class="page-hero-wave" viewBox="0 0 1332 146" preserveAspectRatio="none" aria-hidden="true"><path d="M0,115 C50.0,114.3 200.0,114.3 300,111 C400.0,107.7 500.0,104.5 600,95 C700.0,85.5 810.0,64.3 900,54 C990.0,43.7 1068.0,37.3 1140,33 C1212.0,28.7 1300.0,28.8 1332,28 L1332,146 L0,146 Z"/></svg>
+<div class="site-menu" id="siteMenu" aria-hidden="true">
+<div class="sm-inner">
+<div class="sm-links" aria-label="Site pages">
+<a href="index.html"><span>01</span>Home</a>
+<a href="about.html"><span>02</span>Our Story</a>
+<a href="products.html"><span>03</span>Our Water</a>
+<a href="partner.html"><span>04</span>Wholesale & Partners</a>
+<a href="contact.html" class="on"><span>05</span>Contact</a>
+</div>
+<div class="sm-aside">
+<p>Prepared still water.<br>From source to soul.</p>
+<div class="sm-contact"><a href="mailto:sales@devinewater.co.za">sales@devinewater.co.za</a><span>Johannesburg &amp; East Rand, Gauteng</span></div>
+</div>
+</div>
+</div>
+
+<header class="page-hero drop-field" id="contact-hero" style="min-height:72vh;padding-top:9vw;padding-bottom:4vw">
 <div class="drop" style="top:16%;right:9%;width:26px;height:36px" data-speed="0.9" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
 <div class="drop" style="top:64%;left:8%;width:32px;height:44px" data-speed="1.2" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="eye"><b>CONTACT</b><span data-split>Let's start a conversation</span></div>
+<div class="zoom-stage"><h1 class="zoom-word"><span class="ln" data-split>LET'S START A</span><span class="ln" data-split><em>CONVERSATION.</em></span></h1></div>
+<p class="sub" data-r>Whether you're ordering for home, sourcing for your business or exploring a distribution opportunity, we'd love to hear from you.</p>
+<svg class="page-hero-wave" viewBox="0 0 1332 146" preserveAspectRatio="none" aria-hidden="true"><path d="M0,115 C50.0,114.3 200.0,114.3 300,111 C400.0,107.7 500.0,104.5 600,95 C700.0,85.5 810.0,64.3 900,54 C990.0,43.7 1068.0,37.3 1140,33 C1212.0,28.7 1300.0,28.8 1332,28 L1332,146 L0,146 Z"/></svg>
 </header>
 
-<section class="pad drop-field" id="contact">
-<div class="drop" style="top:10%;left:4%;width:24px;height:33px" data-speed="1" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
-<div class="eye"><b>09</b><span data-split>Reach the Devine Water team</span></div>
-<h2><span class="ln" data-split>However you'd like</span><span class="ln" data-split>to <em>connect.</em></span></h2>
-<div class="contact-grid">
-<div class="contact-card" data-r>
-<h4>GENERAL &amp; CUSTOMER ENQUIRIES</h4>
-<a href="mailto:sales@devinewater.co.za">sales@devinewater.co.za</a>
-<a href="mailto:suggestions@devinewater.co.za">suggestions@devinewater.co.za</a>
-<p style="margin-top:14px;font-size:15px;opacity:.75">For orders, product questions or feedback, our team is ready to help.</p>
+<section class="pad" id="enquiry">
+<div class="eye"><b>01</b><span data-split>Send us an enquiry</span></div>
+<h2><span class="ln" data-split>Tell us what</span><span class="ln" data-split>you <em>need.</em></span></h2>
+<div class="form-wrap">
+<form id="enquiryForm" novalidate>
+<div class="row2">
+<div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
 </div>
-<div class="contact-card" data-r>
-<h4>BUSINESS &amp; WHOLESALE ENQUIRIES</h4>
-<a href="mailto:sales@devinewater.co.za">sales@devinewater.co.za</a>
-<p style="margin-top:14px;font-size:15px;opacity:.75">Retailers, distributors and hospitality businesses are welcome to reach out directly.</p>
-<div class="btns" style="margin-top:20px"><a class="btn" href="wholesale.html">See wholesale opportunities</a></div>
+<div class="row2">
+<div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+<div class="field"><label for="f-company">Company (optional)</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+</div>
+<div class="field"><label for="f-type">Enquiry type</label>
+<select id="f-type" name="type">
+<option value="general">General enquiry</option>
+<option value="home">Home order</option>
+<option value="wholesale">Wholesale &amp; distribution</option>
+<option value="retail">Retail &amp; business supply</option>
+<option value="other">Something else</option>
+</select>
+</div>
+<div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" required placeholder="Tell us about what you need — formats, volumes, delivery area..."></textarea></div>
+<button class="submit-btn" type="submit">Send enquiry <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div class="form-note">Submitting opens your email client with these details pre-filled, addressed to our sales team.</div>
+<div class="form-ok" id="formOk">Thanks — your email app should now be open with your enquiry ready to send. If nothing happened, email us directly at <a href="mailto:sales@devinewater.co.za" style="text-decoration:underline">sales@devinewater.co.za</a>.</div>
+</form>
+<div>
+<div class="contact-grid">
+<div class="contact-card"><h4>SALES &amp; ORDERS</h4><a href="mailto:sales@devinewater.co.za">sales@devinewater.co.za</a></div>
+<div class="contact-card"><h4>SUGGESTIONS</h4><a href="mailto:suggestions@devinewater.co.za">suggestions@devinewater.co.za</a></div>
+<div class="contact-card"><h4>SERVICE AREA</h4><p>Johannesburg &amp; East Rand, Gauteng</p></div>
+<div class="contact-card"><h4>WHOLESALE</h4><a href="partner.html">Partner with Devine Water →</a></div>
+</div>
 </div>
 </div>
 </section>
 
-<section class="pad" style="padding-top:0">
-<div class="eye"><b>08</b><span data-split>Good to know</span></div>
+<section class="pad" style="padding-top:0" id="faq">
+<div class="eye"><b>02</b><span data-split>Good to know</span></div>
 <h2><span class="ln" data-split>Questions, <em>answered.</em></span></h2>
 <div class="fq">
-<details><summary>What is Devine Water?</summary><p>Devine Water is a South African prepared still-water brand offering different product formats for individual, household and business requirements.</p></details>
-<details><summary>What bottle sizes are available?</summary><p>Our product range includes 500 ml, 1.5 L, 5 L and 10 L formats, alongside 24 × 500 ml and 12 × 1.5 L multipacks.</p></details>
-<details><summary>Can I order Devine Water for my home?</summary><p>You can contact our team to enquire about household ordering options and availability.</p></details>
-<details><summary>Do you offer wholesale supply?</summary><p>Yes, we welcome enquiries from wholesalers, retailers and other businesses interested in discussing supply opportunities.</p></details>
-<details><summary>How can I become a distributor?</summary><p>Contact us with your business details and distribution enquiry. Our team can discuss potential opportunities with you.</p></details>
+<details><summary>How can I contact Devine Water?</summary><p>You can reach us through this enquiry form, by email, or via the contact details above.</p></details>
+<details><summary>How can I become a distributor?</summary><p>Contact us with your business details and distribution enquiry — our team can discuss potential opportunities with you.</p></details>
 <details><summary>Where is Devine Water available?</summary><p>Our current market focus includes Johannesburg and the East Rand in Gauteng. Contact us to enquire about availability in your area.</p></details>
-<details><summary>How can I contact Devine Water?</summary><p>You can reach us through our enquiry form or the contact details provided on this website.</p></details>
 </div>
 </section>
 
-<footer class="panel dk fin">
-<div class="drop" style="top:16%;left:7%;width:26px;height:36px" data-speed="1" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
-<div class="eye" style="justify-content:center"><span data-split>Your next refreshing moment starts here</span></div>
-<h2><span class="ln" data-split>Make room for a</span><span class="ln" data-split>little more <em>care.</em></span></h2>
-<p data-r>Whether you're ordering for home, sourcing for your business or exploring a distribution opportunity, we'd love to hear from you.</p>
-<div class="btns" data-r><a class="btn" href="mailto:sales@devinewater.co.za">Enquire about Devine Water</a><a class="btn o" href="water.html">Explore our product range</a></div>
+<footer class="panel dk fin" id="contact-footer">
+<div class="drop" style="top:14%;left:6%;width:28px;height:39px" data-speed="1" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="drop" style="top:55%;right:8%;width:20px;height:28px" data-speed=".6" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="eye" style="justify-content:center"><span data-split>Thank you for reaching out</span></div>
+<h2><span class="ln" data-split>We'll be in</span><span class="ln" data-split>touch <em>soon.</em></span></h2>
 <div class="ft">
 <div><img src="image.png" alt="Devine Water – Prepared Water" class="logo-ft"><p style="margin-top:14px;font-size:15px">Prepared still water.<br>From source to soul.</p></div>
-<div><h5>EXPLORE</h5><ul><li><a href="index.html">Home</a></li><li><a href="story.html">Our Story</a></li><li><a href="water.html">Our Water</a></li><li><a href="wholesale.html">Wholesale</a></li></ul></div>
+<div><h5>EXPLORE</h5><ul><li><a href="index.html">Home</a></li><li><a href="about.html">Our Story</a></li><li><a href="products.html">Our Water</a></li><li><a href="partner.html">Wholesale</a></li></ul></div>
 <div><h5>GET IN TOUCH</h5><ul><li><a href="mailto:sales@devinewater.co.za">sales@devinewater.co.za</a></li><li><a href="mailto:suggestions@devinewater.co.za">suggestions@devinewater.co.za</a></li><li>www.devinewater.co.za</li></ul></div>
-<div><h5>BUSINESS ENQUIRIES</h5><p style="font-size:15px">For wholesale, retail and distribution opportunities, contact our team.</p><div class="btns" style="margin-top:16px"><a class="btn" href="wholesale.html">Let's talk business</a></div></div>
+<div><h5>BUSINESS ENQUIRIES</h5><p style="font-size:15px">For wholesale, retail and distribution opportunities, contact our team.</p><div class="btns" style="margin-top:16px"><a class="btn" href="partner.html">Let's talk business</a></div></div>
 </div>
 <div class="cp">© 2026 DEVINE WATER. All rights reserved.</div>
 <div style="height:60px"></div>
 <div class="wv"><svg viewBox="0 0 2880 70" preserveAspectRatio="none"><path fill="none" stroke="#50CBFA" stroke-width="2" d="M0 35q360-50 720 0t720 0 720 0 720 0"/></svg></div>
 </footer>
-
-<script src="js/site.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

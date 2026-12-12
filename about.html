@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Story – Devine Water</title>
+<meta name="claude:search" content="Our Story page for Devine Water, a prepared still water brand. Mission, sourcing and quality process, brand timeline and values, from source to soul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="dropGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+<stop offset="0%" stop-color="#eaf7ff"/>
+<stop offset="42%" stop-color="#5fd0ff"/>
+<stop offset="100%" stop-color="#0a4a94"/>
+</linearGradient>
+<g id="dropShape">
+<path d="M32 3C19 26 5 44 5 60a27 27 0 0 0 54 0C59 44 45 26 32 3Z" fill="url(#dropGrad)"/>
+<path d="M32 3C19 26 5 44 5 60a27 27 0 0 0 54 0C59 44 45 26 32 3Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+<ellipse cx="24" cy="30" rx="7" ry="11" fill="#fff" opacity=".6" transform="rotate(-20 24 30)"/>
+<ellipse cx="22" cy="24" rx="2.6" ry="3.6" fill="#fff" opacity=".9" transform="rotate(-20 22 24)"/>
+<ellipse cx="34" cy="68" rx="16" ry="7" fill="#02234a" opacity=".2"/>
+</g>
+</defs>
+</svg>
+<nav id="nav">
+<div class="nav-solid" aria-hidden="true"></div>
+<svg class="nav-wave" viewBox="0 0 1332 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0,-62 C40.0,-56.7 159.8,-40.7 240,-30 C320.2,-19.3 407.5,-9.8 481,2 C554.5,13.8 614.3,25.3 681,41 C747.7,56.7 814.3,83.5 881,96 C947.7,108.5 1022.7,114.8 1081,116 C1139.3,117.2 1189.2,109.3 1231,103 C1272.8,96.7 1315.2,82.2 1332,78 L1332,0 L0,0 Z"/></svg>
+<div class="nav-inner">
+<a class="nav-brand" href="index.html" aria-label="Devine Water home">
+<img src="image.png" alt="Devine Water – Prepared Water" class="logo-nav logo-nav--white">
+</a>
+<div class="nav-right">
+<ul><li><a href="about.html" class="on">Our Story</a></li><li><a href="products.html">Our Water</a></li><li><a href="partner.html">Wholesale</a></li></ul>
+<a class="nav-icon" href="contact.html" aria-label="Contact Devine Water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M4 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></a>
+<button class="hburger" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
+</div>
+</div>
+</nav>
+
+<div class="site-menu" id="siteMenu" aria-hidden="true">
+<div class="sm-inner">
+<div class="sm-links" aria-label="Site pages">
+<a href="index.html"><span>01</span>Home</a>
+<a href="about.html" class="on"><span>02</span>Our Story</a>
+<a href="products.html"><span>03</span>Our Water</a>
+<a href="partner.html"><span>04</span>Wholesale & Partners</a>
+<a href="contact.html"><span>05</span>Contact</a>
+</div>
+<div class="sm-aside">
+<p>Prepared still water.<br>From source to soul.</p>
+<div class="sm-contact"><a href="mailto:sales@devinewater.co.za">sales@devinewater.co.za</a><span>Johannesburg &amp; East Rand, Gauteng</span></div>
+</div>
+</div>
+</div>
+
+<header class="page-hero drop-field" id="story-hero">
+<div class="drop" style="top:20%;left:8%;width:32px;height:44px" data-speed="1.1" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="drop" style="top:68%;right:10%;width:22px;height:30px" data-speed="0.7" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="eye"><b>OUR STORY</b><span data-split>Behind the name</span></div>
+<div class="zoom-stage"><h1 class="zoom-word"><span class="ln" data-split>FROM SOURCE</span><span class="ln" data-split>TO <em>SOUL.</em></span></h1></div>
+<p class="sub" data-r>Devine Water is built around a simple but meaningful idea: water is one of life's most essential gifts, and the way we value it says something about how we value life itself.</p>
+<svg class="page-hero-wave" viewBox="0 0 1332 146" preserveAspectRatio="none" aria-hidden="true"><path d="M0,115 C50.0,114.3 200.0,114.3 300,111 C400.0,107.7 500.0,104.5 600,95 C700.0,85.5 810.0,64.3 900,54 C990.0,43.7 1068.0,37.3 1140,33 C1212.0,28.7 1300.0,28.8 1332,28 L1332,146 L0,146 Z"/></svg>
+</header>
+
+<section class="pad" id="mission">
+<div class="split">
+<div class="ph" data-l="Our mission" data-r></div>
+<div>
+<div class="eye"><b>01</b><span data-split>Our mission</span></div>
+<h2><span class="ln" data-split>Purity as an</span><span class="ln" data-split>aspiration.</span></h2>
+<p style="margin-top:26px;opacity:.8" data-r>Our philosophy brings together purity as an aspiration, balance, intention and a genuine respect for people and natural resources. We want to build something people can trust, a business that grows with purpose and a brand that remains connected to the communities it serves.</p>
+<p class="bq" data-r>Our journey is ongoing. Our vision is bigger than today.</p>
+</div>
+</div>
+</section>
+
+<section class="pad drop-field" style="padding-top:0" id="process">
+<div class="drop" style="top:10%;right:5%;width:30px;height:42px" data-speed="1.3" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="eye"><b>02</b><span data-split>From source to soul</span></div>
+<h2><span class="ln" data-split>Sourcing &amp;</span><span class="ln" data-split><em>quality,</em> step by step.</span></h2>
+<div class="proc">
+<div class="pstep" data-r><h3>Sourced with care.</h3><p>We place importance on where our water comes from and how it is handled from the very first step.</p></div>
+<div class="pstep" data-r><h3>Prepared with intention.</h3><p>Every batch is prepared with attention to quality and consistency before it reaches a single shelf.</p></div>
+<div class="pstep" data-r><h3>Checked, every time.</h3><p>Our process is built around repeatable quality checks, not one-off promises.</p></div>
+<div class="pstep" data-r><h3>Delivered thoughtfully.</h3><p>From packaging to presentation, we carry the same care all the way to your hands.</p></div>
+</div>
+</section>
+
+<section class="panel dk pad" id="timeline">
+<div class="eye"><b>03</b><span data-split>Our journey so far</span></div>
+<h2><span class="ln" data-split>A brand still</span><span class="ln" data-split>being <em>written.</em></span></h2>
+<div class="tl">
+<div class="tl-item"><b>CHAPTER ONE</b><h3>An everyday essential, reconsidered.</h3><p>Devine Water starts with a simple observation: water is part of every day, yet rarely given a second thought.</p></div>
+<div class="tl-item"><b>CHAPTER TWO</b><h3>A philosophy rooted in care.</h3><p>We shape a brand around quality, presentation and consideration — for people and for the water itself.</p></div>
+<div class="tl-item"><b>CHAPTER THREE</b><h3>Built for everyday life.</h3><p>Formats for the home, the workplace and the business — so Devine Water fits wherever it's needed.</p></div>
+<div class="tl-item"><b>CHAPTER FOUR</b><h3>A vision beyond today.</h3><p>We keep growing with responsibility, integrity and community wellbeing at the heart of our direction.</p></div>
+</div>
+</section>
+
+<section class="pad" id="values">
+<div class="eye"><b>04</b><span data-split>What we stand for</span></div>
+<h2><span class="ln" data-split>The values behind</span><span class="ln" data-split>every <em>bottle.</em></span></h2>
+<div class="values">
+<div class="value"><h3>Quality with intention</h3><p>We place importance on the quality and presentation of the water we offer.</p></div>
+<div class="value"><h3>Made for everyday life</h3><p>From individual bottles to larger household formats, our range serves a variety of everyday needs.</p></div>
+<div class="value"><h3>A brand built around care</h3><p>We believe small acts of consideration can make a meaningful difference in people's lives.</p></div>
+<div class="value"><h3>A vision beyond today</h3><p>We aspire to grow as a trusted brand, keeping responsibility, integrity and community wellbeing at the heart of our direction.</p></div>
+</div>
+</section>
+
+<section class="pad drop-field">
+<div class="drop" style="top:12%;left:4%;width:26px;height:36px" data-speed="0.9" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="eye"><b>05</b><span data-split>Where to next</span></div>
+<h2><span class="ln" data-split>Keep exploring</span><span class="ln" data-split><em>Devine</em> Water.</span></h2>
+<div class="explore">
+<a class="xcard" href="products.html"><b>OUR WATER</b><h3>Every format</h3><p>From 500 ml to 10 L, find the right fit.</p><span>See the range →</span></a>
+<a class="xcard" href="partner.html"><b>WHOLESALE</b><h3>Grow with us</h3><p>Partner with Devine Water for your business.</p><span>Become a partner →</span></a>
+<a class="xcard" href="contact.html"><b>CONTACT</b><h3>Let's talk</h3><p>Questions, orders or partnership enquiries.</p><span>Get in touch →</span></a>
+</div>
+</section>
+
+<footer class="panel dk fin" id="contact-footer">
+<div class="drop" style="top:14%;left:6%;width:28px;height:39px" data-speed="1" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="drop" style="top:55%;right:8%;width:20px;height:28px" data-speed=".6" aria-hidden="true"><svg viewBox="0 0 64 88"><use href="#dropShape"></use></svg></div>
+<div class="eye" style="justify-content:center"><span data-split>Your next refreshing moment starts here</span></div>
+<h2><span class="ln" data-split>Make room for a</span><span class="ln" data-split>little more <em>care.</em></span></h2>
+<p data-r>Whether you're ordering for home, sourcing for your business or exploring a distribution opportunity, we'd love to hear from you.</p>
+<div class="btns" data-r><a class="btn" href="contact.html">Enquire about Devine Water</a><a class="btn o" href="products.html">Explore our product range</a></div>
+<div class="ft">
+<div><img src="image.png" alt="Devine Water – Prepared Water" class="logo-ft"><p style="margin-top:14px;font-size:15px">Prepared still water.<br>From source to soul.</p></div>
+<div><h5>EXPLORE</h5><ul><li><a href="index.html">Home</a></li><li><a href="about.html">Our Story</a></li><li><a href="products.html">Our Water</a></li><li><a href="partner.html">Wholesale</a></li></ul></div>
+<div><h5>GET IN TOUCH</h5><ul><li><a href="mailto:sales@devinewater.co.za">sales@devinewater.co.za</a></li><li><a href="mailto:suggestions@devinewater.co.za">suggestions@devinewater.co.za</a></li><li>www.devinewater.co.za</li></ul></div>
+<div><h5>BUSINESS ENQUIRIES</h5><p style="font-size:15px">For wholesale, retail and distribution opportunities, contact our team.</p><div class="btns" style="margin-top:16px"><a class="btn" href="partner.html">Let's talk business</a></div></div>
+</div>
+<div class="cp">© 2026 DEVINE WATER. All rights reserved.</div>
+<div style="height:60px"></div>
+<div class="wv"><svg viewBox="0 0 2880 70" preserveAspectRatio="none"><path fill="none" stroke="#50CBFA" stroke-width="2" d="M0 35q360-50 720 0t720 0 720 0 720 0"/></svg></div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
