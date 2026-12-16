@@ -149,6 +149,20 @@ body.menu-open{overflow:hidden}
 .card:hover .sz{color:var(--sky)}
 .card.dim{opacity:.18}
 .note{margin-top:50px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.02em}
+/* ===== navy lifestyle ===== */
+.life{padding:clamp(50px,7vw,110px);position:relative;background-size:cover;background-position:center}
+.life::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,57,118,.88),rgba(5,20,48,.94));z-index:0}
+.life>*{position:relative;z-index:1}
+.life h2 em{font-style:normal;color:var(--sky)}
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:60px 0 40px}
+.day div{border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:24px;transition:.4s;background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.day div:hover{background:#fff;color:var(--navy)}
+.day b{display:block;font-size:48px;letter-spacing:-.04em;font-weight:800;color:var(--sky)}
+.day div:hover b{color:var(--navy)}
+.day span{font-size:15px;opacity:.85}
+.life-cta{max-width:600px;margin:0 auto;text-align:center}
+.life-cta p{opacity:.85;font-size:clamp(16px,1.6vw,19px)}
+.life-cta .btns{justify-content:center;margin-top:24px}
 /* ===== wholesale lists ===== */
 .lists{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,32px);margin-top:56px}
 .lists .gcard{background:var(--mist);border-radius:28px;padding:clamp(28px,3.4vw,44px)}
