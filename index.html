@@ -145,6 +145,31 @@ canvas#canvas{width:100%;height:100%;display:block;background:#fff}
 .card:hover .sz{color:var(--sky)}
 .card.dim{opacity:.18}
 .note{margin-top:50px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.02em}
+/* ===== 03 orbit product carousel — plain white, no card frames ===== */
+.water-stage{position:relative;margin-top:36px}
+.ow-scene{position:relative;display:flex;flex-direction:column;align-items:center;perspective:1500px;cursor:grab;touch-action:pan-y;user-select:none;background:#fff}
+.ow-scene.dragging{cursor:grabbing}
+.ow-stage-wrap{position:relative;width:min(760px,88vw);height:clamp(260px,40vw,420px);display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+.ow-cylinder{position:relative;width:200px;height:270px;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.22,.9,.3,1);will-change:transform}
+.ow-cylinder.no-transition{transition:none}
+.ow-card{position:absolute;inset:0;background:var(--cimg) center/contain no-repeat;display:flex;align-items:flex-end;justify-content:center;padding:14px;backface-visibility:hidden;transition:opacity .6s ease,filter .6s ease}
+.ow-card .ow-sz{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;letter-spacing:-.04em;font-size:clamp(22px,2.6vw,30px);color:var(--navy);line-height:1}
+.ow-card .ow-sz small{font-size:.42em;font-weight:600;margin-left:2px;opacity:.65}
+.ow-card:not(.is-active){filter:brightness(1) saturate(.4) opacity(.4)}
+.ow-card.is-active{filter:none}
+.ow-card.is-active .ow-sz{color:var(--sky)}
+.ow-headline{margin-top:30px;text-align:center;max-width:520px}
+.ow-tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:8px}
+.ow-headline h3{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(22px,2.6vw,30px);margin-bottom:8px;color:var(--navy);transition:opacity .35s ease,transform .35s ease}
+.ow-headline p{font-size:14px;opacity:.75;margin-bottom:16px;color:var(--navy)}
+.ow-headline .btn{font-size:13px;padding:12px 22px}
+.ow-dots{display:flex;gap:8px;margin-top:22px}
+.ow-dots button{width:7px;height:7px;border-radius:50%;border:none;background:rgba(7,57,118,.2);padding:0;cursor:pointer;transition:background .3s ease,transform .3s ease}
+.ow-dots button.on{background:var(--navy);transform:scale(1.3)}
+.ow-tooltip{position:fixed;top:0;left:0;width:86px;height:86px;border-radius:50%;border:1px solid rgba(7,57,118,.2);background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(7,57,118,.15);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:600;color:var(--navy);line-height:1.3;padding:6px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s ease,transform .25s ease;z-index:40}
+.ow-tooltip.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(prefers-reduced-motion:reduce){.ow-cylinder{transition:transform .3s linear}.ow-headline h3{transition:none}}
+@media(max-width:700px){.ow-stage-wrap{height:300px}.ow-cylinder{width:156px;height:210px}.ow-tooltip{display:none}}
 /* navy lifestyle */
 .life{padding:clamp(50px,7vw,110px);position:relative;background-size:cover;background-position:center}
 .life::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,57,118,.88),rgba(5,20,48,.94));z-index:0}
@@ -305,17 +330,21 @@ body.menu-open{overflow:hidden}
 <section class="pad" id="water">
 <div class="eye"><b>03</b><span data-split>Find your everyday refreshment</span></div>
 <h2><span class="ln" data-split>One essential.</span><span class="ln" data-split>Different ways to <em>enjoy it.</em></span></h2>
-<div class="chips" id="chips">
-<button class="chip on" data-f="all">All formats</button><button class="chip" data-f="home">For home</button><button class="chip" data-f="work">For workplaces</button><button class="chip" data-f="biz">For retail &amp; business</button>
+
+<div class="water-stage" id="waterStage">
+<div class="ow-scene" id="owScene">
+<div class="ow-stage-wrap"><div class="ow-cylinder" id="owCylinder"></div></div>
+<div class="ow-headline">
+<p class="ow-tag" id="owTag">01 / 06</p>
+<h3 id="owTitle"></h3>
+<p id="owDesc"></p>
+<a class="btn o" id="owLink" href="#contact">Enquire about this format</a>
 </div>
-<div class="grid" id="grid">
-<article class="card" data-for="home work"><div class="ph has-img contain" role="img" aria-label="Devine Water 500 ml bottle" style="background-image:url(images/product-500ml.jpg)"></div><div class="sz">500<small style="font-size:.3em"> ml</small></div><h3>The everyday companion</h3><p>A convenient individual format for days on the move, daily activities and moments when refreshment is needed.</p><a href="#contact">Enquire about 500 ml</a></article>
-<article class="card" data-for="home"><div class="ph has-img contain" role="img" aria-label="Devine Water 1.5 L bottle" style="background-image:url(images/product-1-5l.jpg)"></div><div class="sz">1.5<small style="font-size:.3em"> L</small></div><h3>Made for sharing</h3><p>A practical everyday size for home routines, meals and sharing with family or friends.</p><a href="#contact">Enquire about 1.5 L</a></article>
-<article class="card" data-for="home work"><div class="ph has-img" role="img" aria-label="Devine Water 5 L bottle" style="background-image:url(images/product-5l.jpg)"></div><div class="sz">5<small style="font-size:.3em"> L</small></div><h3>Everyday convenience</h3><p>A larger format suited to household and workplace needs.</p><a href="#contact">Enquire about 5 L</a></article>
-<article class="card" data-for="home work"><div class="ph has-img contain" role="img" aria-label="Devine Water 10 L bottle" style="background-image:url(images/product-10l.jpg)"></div><div class="sz">10<small style="font-size:.3em"> L</small></div><h3>More for everyday needs</h3><p>A convenient larger-volume option for households and workplaces.</p><a href="#contact">Enquire about 10 L</a></article>
-<article class="card" data-for="work biz"><div class="ph has-img" role="img" aria-label="Devine Water 24 x 500 ml case" style="background-image:url(images/product-24x500ml.jpg)"></div><div class="sz">24×<small style="font-size:.3em"> 500 ml</small></div><h3>Ready to stock up</h3><p>A multipack option for bulk requirements, workplaces and business enquiries.</p><a href="#contact">Enquire about multipacks</a></article>
-<article class="card" data-for="home biz"><div class="ph has-img" role="img" aria-label="Devine Water 12 x 1.5 L case" style="background-image:url(images/product-12x1-5l.jpg)"></div><div class="sz">12×<small style="font-size:.3em"> 1.5 L</small></div><h3>Convenience in every pack</h3><p>A multipack format for household, retail and business requirements.</p><a href="#contact">Enquire about multipacks</a></article>
+<div class="ow-dots" id="owDots"></div>
 </div>
+<div class="ow-tooltip" id="owTooltip"><span id="owTooltipText">Drag to explore</span></div>
+</div>
+
 <div class="note" data-r><span>Whatever the moment, there's a Devine Water format to explore.</span><a class="btn" href="#contact">Request product information</a></div>
 </section>
 
@@ -447,9 +476,6 @@ $(".card").forEach((c,i)=>{if(rm)return;gsap.fromTo(c,{y:80,autoAlpha:0},{y:0,au
 $(".fl").forEach((d,i)=>{if(!rm)gsap.to(d,{y:"random(-14,14)",x:"random(-8,8)",duration:"random(2,3.5)",repeat:-1,yoyo:true,ease:"sine.inOut",delay:i*.3})});
 $("[data-count]").forEach(el=>{const t=+el.dataset.count,o={v:0};gsap.to(o,{v:t,duration:rm?0:1.8,delay:.6,ease:"power2.out",onUpdate:()=>el.textContent=String(Math.round(o.v)).padStart(2,"0")})});
 
-/* format finder */
-$(".chip").forEach(c=>c.onclick=()=>{$(".chip").forEach(x=>x.classList.toggle("on",x===c));const f=c.dataset.f;$(".card").forEach(k=>k.classList.toggle("dim",f!=="all"&&!k.dataset.for.split(" ").includes(f)))});
-
 /* refresh once fonts/images settle */
 const rf=()=>ScrollTrigger.refresh();
 addEventListener("load",rf);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rf);
@@ -463,6 +489,79 @@ btn.addEventListener("click",()=>set(!open));
 $(".sm-links a",menu).forEach(a=>a.addEventListener("click",()=>set(false)));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&open)set(false)});
 })();
+/* ===== 03 orbit product carousel ===== */
+(function waterOrbit(){
+const scene=document.getElementById('owScene');if(!scene)return;
+const products=[
+ {sz:"500",unit:"ml",name:"The everyday companion",desc:"A convenient individual format for days on the move, daily activities and moments when refreshment is needed.",img:"images/product-500ml.jpg"},
+ {sz:"1.5",unit:"L",name:"Made for sharing",desc:"A practical everyday size for home routines, meals and sharing with family or friends.",img:"images/product-1-5l.jpg"},
+ {sz:"5",unit:"L",name:"Everyday convenience",desc:"A larger format suited to household and workplace needs.",img:"images/product-5l.jpg"},
+ {sz:"10",unit:"L",name:"More for everyday needs",desc:"A convenient larger-volume option for households and workplaces.",img:"images/product-10l.jpg"},
+ {sz:"24×",unit:"500 ml",name:"Ready to stock up",desc:"A multipack option for bulk requirements, workplaces and business enquiries.",img:"images/product-24x500ml.jpg"},
+ {sz:"12×",unit:"1.5 L",name:"Convenience in every pack",desc:"A multipack format for household, retail and business requirements.",img:"images/product-12x1-5l.jpg"}
+];
+const count=products.length,step=360/count,radius=270;
+const cylinder=document.getElementById('owCylinder'),titleEl=document.getElementById('owTitle'),descEl=document.getElementById('owDesc'),tagEl=document.getElementById('owTag'),linkEl=document.getElementById('owLink'),dotsEl=document.getElementById('owDots'),tooltip=document.getElementById('owTooltip'),tooltipText=document.getElementById('owTooltipText');
+
+products.forEach((p,i)=>{const card=document.createElement('div');card.className='ow-card';card.style.setProperty('--cimg',`url(${p.img})`);card.style.transform=`rotateY(${i*step}deg) translateZ(${radius}px)`;card.innerHTML=`<div class="ow-sz">${p.sz}<small> ${p.unit}</small></div>`;card.dataset.index=i;cylinder.appendChild(card)});
+products.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+p.name);b.addEventListener('click',()=>goTo(i,true));dotsEl.appendChild(b)});
+
+let rotation=0,activeIndex=0,autoTimer=null,resumeTimer=null;
+const AUTO_MS=2000,RESUME_DELAY=2600;
+
+function render(){
+cylinder.style.transform=`translateZ(${-radius}px) rotateY(${-rotation}deg)`;
+cylinder.querySelectorAll('.ow-card').forEach(c=>c.classList.toggle('is-active',Number(c.dataset.index)===activeIndex));
+[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===activeIndex));
+updateCopy();
+}
+function updateCopy(){
+const p=products[activeIndex];
+titleEl.style.opacity=0;titleEl.style.transform='translateY(6px)';
+setTimeout(()=>{
+titleEl.textContent=p.name;descEl.textContent=p.desc;
+tagEl.textContent=String(activeIndex+1).padStart(2,'0')+' / '+String(count).padStart(2,'0');
+linkEl.textContent='Enquire about '+p.sz+' '+p.unit;
+titleEl.style.opacity=1;titleEl.style.transform='translateY(0)';
+},160);
+}
+function goTo(index,manual){
+const diff=index-activeIndex;let delta=diff;
+if(Math.abs(diff)>count/2)delta=diff>0?diff-count:diff+count;
+rotation+=delta*step;activeIndex=((index%count)+count)%count;
+render();if(manual)restartAuto();
+}
+function next(){goTo(activeIndex+1,false)}
+function startAuto(){stopAuto();autoTimer=setInterval(next,AUTO_MS)}
+function stopAuto(){if(autoTimer)clearInterval(autoTimer);autoTimer=null}
+function restartAuto(){stopAuto();if(resumeTimer)clearTimeout(resumeTimer);resumeTimer=setTimeout(startAuto,RESUME_DELAY)}
+
+let dragging=false,startX=0,startRotation=0;
+const DEG_PER_PX=0.35;
+function pointerDown(x){dragging=true;startX=x;startRotation=rotation;cylinder.classList.add('no-transition');scene.classList.add('dragging');stopAuto();if(resumeTimer)clearTimeout(resumeTimer)}
+function pointerMove(x){if(!dragging)return;const dx=x-startX;rotation=startRotation+dx*DEG_PER_PX;cylinder.style.transform=`translateZ(${-radius}px) rotateY(${-rotation}deg)`}
+function pointerUp(){if(!dragging)return;dragging=false;cylinder.classList.remove('no-transition');scene.classList.remove('dragging');const nearest=Math.round(rotation/step);rotation=nearest*step;activeIndex=((nearest%count)+count)%count;render();restartAuto()}
+
+scene.addEventListener('mousedown',e=>pointerDown(e.clientX));
+window.addEventListener('mousemove',e=>pointerMove(e.clientX));
+window.addEventListener('mouseup',pointerUp);
+scene.addEventListener('touchstart',e=>pointerDown(e.touches[0].clientX),{passive:true});
+scene.addEventListener('touchmove',e=>pointerMove(e.touches[0].clientX),{passive:true});
+scene.addEventListener('touchend',pointerUp);
+
+let tooltipVisible=false;
+function showTooltip(x,y){tooltip.style.left=x+'px';tooltip.style.top=y+'px';if(!tooltipVisible){tooltip.classList.add('show');tooltipVisible=true}}
+function hideTooltip(){tooltip.classList.remove('show');tooltipVisible=false}
+scene.addEventListener('mousemove',e=>{tooltipText.textContent=dragging?'Release to drop':'Drag to explore';showTooltip(e.clientX,e.clientY)});
+scene.addEventListener('mouseleave',hideTooltip);
+scene.addEventListener('mousedown',()=>{tooltipText.textContent='Release to drop'});
+window.addEventListener('mouseup',()=>{tooltipText.textContent='Drag to explore'});
+
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+render();
+if(!reduceMotion)startAuto();
+})();
+
 /* click / tap water splash */
 const fx=$("#fx")[0],f=fx.getContext("2d");let ps=[],run=false;
 const fs=()=>{fx.width=innerWidth;fx.height=innerHeight};fs();addEventListener("resize",fs);
