@@ -57,9 +57,8 @@ gsap.registerPlugin(ScrollTrigger);
 /* pinned zoom-word page hero */
 (function zoomHero(){
 $(".page-hero").forEach(h=>{
- const word=h.querySelector(".zoom-word");if(!word||rm)return;
- gsap.fromTo(word,{scale:.82,autoAlpha:0},{scale:1,autoAlpha:1,duration:1.1,ease:"power3.out"});
- gsap.to(word,{scale:1.18,autoAlpha:0,ease:"none",scrollTrigger:{trigger:h,start:"top top",end:"bottom top",scrub:.4}});
+ const stage=h.querySelector(".zoom-stage");if(!stage||rm)return;
+ gsap.fromTo(stage,{scale:1,autoAlpha:1,yPercent:0},{scale:1.12,autoAlpha:0,yPercent:-8,ease:"power1.in",immediateRender:false,scrollTrigger:{trigger:h,start:"top top",end:"bottom top",scrub:.4}});
 });
 })();
 
