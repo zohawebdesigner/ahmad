@@ -334,7 +334,7 @@ body.menu-open{overflow:hidden}
 <div class="progress-track"><div class="progress-bar"></div></div>
 <div class="progress-info"><span class="progress-current">01</span><span>04</span></div>
 </div>
-<div class="visual"><img src="bottle.png" alt="Devine Water bottle" id="bottle-visual"></div>
+<div class="visual"><canvas id="canvas"></canvas></div>
 </div>
 </section>
 
@@ -483,14 +483,27 @@ addEventListener("scroll",()=>{if(!t){requestAnimationFrame(upd);t=true}},{passi
 if(!window.gsap||!window.ScrollTrigger){return}
 gsap.registerPlugin(ScrollTrigger);
 
-/* ===== pinned step section: the bottle gently rotates/scales as steps advance ===== */
-const bottleVisual=$("#bottle-visual")[0];
+/* ===== pinned frame sequence: scroll scrubs through 238 bottle frames ===== */
+const FRAME_COUNT=238;
+const framePath=i=>`frames/ezgif-frame-${String(i).padStart(3,"0")}.jpg`;
+const canvas=$("#canvas")[0],ctx=canvas.getContext("2d");
+const images=[],state={frame:0};let firstDrawn=false;
 const steps=$(".step"),bar=$(".progress-bar")[0],cur=$(".progress-current")[0];
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);render()}
+function render(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+ const n=Math.round(state.frame);let img=images[n];
+ if(!(img&&img.naturalWidth)){for(let k=1;k<40&&!(img&&img.naturalWidth);k++){img=images[n-k]&&images[n-k].naturalWidth?images[n-k]:images[n+k]}}
+ if(img&&img.naturalWidth){const s=Math.min(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh)}}
+function preload(){for(let i=0;i<FRAME_COUNT;i++){const im=new Image();images[i]=im;
+ im.onload=()=>{if(!firstDrawn||Math.abs(i-Math.round(state.frame))<3){firstDrawn=true;render()}};
+ im.src=framePath(i+1)}}
 function activate(n){steps.forEach((s,i)=>{gsap.to(s,{autoAlpha:i===n?1:0,y:i===n?0:-20,duration:i===n?.55:.3,ease:"power3.out",overwrite:true})});cur.textContent=String(n+1).padStart(2,"0")}
 let act=-1;gsap.set(steps,{y:25});activate(0);
+resize();addEventListener("resize",resize);preload();
 const tl=gsap.timeline({scrollTrigger:{trigger:"#difference",start:"top top",end:"+=400%",scrub:.5,pin:".scroll-wrapper",anticipatePin:1,invalidateOnRefresh:true,
  onUpdate:s=>{const prog=s.progress;const i=Math.min(3,Math.floor(prog*4));if(i!==act){act=i;activate(i)}gsap.set(bar,{scaleX:prog})}}});
-if(bottleVisual&&!rm)tl.fromTo(bottleVisual,{rotate:-6,scale:.92},{rotate:6,scale:1.04,ease:"none"},0);
+tl.to(state,{frame:FRAME_COUNT-1,ease:"none",onUpdate:render});
 
 /* ===== reveals (created after the pin so positions are correct) ===== */
 const ST=(el,s="top 92%")=>({trigger:el,start:s,toggleActions:"play none none none"});
