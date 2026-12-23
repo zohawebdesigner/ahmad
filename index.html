@@ -98,6 +98,9 @@ nav.solid .nav-right{margin-top:0}
 .hero .btns{margin-top:4.3vw}
 .hero-content .btn{background:#fff;color:var(--navy);border-color:#fff;padding:1.05vw 2.1vw;font-size:clamp(11px,.98vw,14px);letter-spacing:.06em;text-transform:uppercase}
 .hero-content .btn:hover{background:transparent;color:#fff;border-color:#fff}
+.hero-banners{position:absolute;top:0;right:1.2vw;width:14.5vw;height:28vw;margin-top:4.5vw;z-index:2;pointer-events:none}
+.hero-banners canvas{width:100%!important;height:100%!important;display:block}
+@media(max-width:860px){.hero-banners{width:34vw;height:58vw;right:1vw;top:18vw}}
 .hero-side{position:absolute;right:.75vw;top:63%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;letter-spacing:.18em;font-size:clamp(10px,.9vw,12px);font-weight:600;color:#fff;opacity:.8;z-index:4;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){.hero-bg{animation:none}}
 @media(max-width:860px){.hero{height:auto;min-height:74vh;padding-top:30vw}.hero-content{max-width:100%;margin-top:0;padding:0 22px 34vw}.hero-h1{font-size:clamp(40px,13vw,86px)}.hero-bottle{height:52vw;min-height:0;right:4%;bottom:-6vw}.hero-side{display:none}.hero-acc{display:none}.hero .btns{margin-top:28px}.hero-content .btn{padding:14px 26px}}
@@ -294,6 +297,7 @@ body.menu-open{overflow:hidden}
 </div>
 </div>
 <svg class="hero-wave-bottom" viewBox="0 0 1332 146" preserveAspectRatio="none" aria-hidden="true"><path d="M0,115 C50.0,114.3 200.0,114.3 300,111 C400.0,107.7 500.0,104.5 600,95 C700.0,85.5 810.0,64.3 900,54 C990.0,43.7 1068.0,37.3 1140,33 C1212.0,28.7 1300.0,28.8 1332,28 L1332,146 L0,146 Z"/></svg>
+<div class="hero-banners" id="heroBanners" aria-hidden="true"></div>
 <img src="bottle.png" alt="Devine Water bottle" class="hero-bottle">
 <div class="hero-content">
 <h1 class="hero-h1"><span class="ln" data-split>NATURE</span><span class="ln" data-split>MADE<em>US</em></span>
@@ -615,6 +619,84 @@ const fx=$("#fx")[0],f=fx.getContext("2d");let ps=[],run=false;
 const fs=()=>{fx.width=innerWidth;fx.height=innerHeight};fs();addEventListener("resize",fs);
 addEventListener("pointerdown",e=>{if(rm)return;for(let i=0;i<26;i++){const a=-Math.PI*Math.random(),v=3+Math.random()*7;ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:2+Math.random()*4,l:1,c:Math.random()>.5?"#073976":"#50CBFA"})}if(!run){run=true;tick()}});
 function tick(){f.clearRect(0,0,fx.width,fx.height);ps=ps.filter(p=>p.l>0);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.l-=.02;f.globalAlpha=Math.max(p.l,0);f.fillStyle=p.c;f.beginPath();f.arc(p.x,p.y,p.r,0,7);f.fill()});f.globalAlpha=1;ps.length?requestAnimationFrame(tick):run=false}
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* hanging 3D banners (hero, right side) — wind driven by scroll velocity via GSAP, cursor parallax */
+(function(){
+if(!window.THREE||!window.gsap)return;
+const box=document.getElementById("heroBanners");if(!box)return;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(30,1,.1,100);
+camera.position.set(0,0,8);
+let Hv=4.3;
+function fit(){const a=box.clientWidth/box.clientHeight;Hv=2.9/a;camera.aspect=a;camera.fov=2*Math.atan(Hv/2/8)*180/Math.PI;camera.updateProjectionMatrix()}
+fit();
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(box.clientWidth,box.clientHeight);
+box.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xfff4e0,.6));
+const key=new THREE.DirectionalLight(0xffffff,1.05);key.position.set(2.5,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x8fd8ff,.35);rim.position.set(-4,-1,-3);scene.add(rim);
+const data=[{n:"NATURE",c1:"#0a4a98",c2:"#052a5c",t:"#ffffff",sz:190,H:4.6},{n:"MADE",c1:"#6fd6ff",c2:"#2fb0e6",t:"#073976",sz:250,H:4.0},{n:"US",c1:"#ffffff",c2:"#dbe6f2",t:"#073976",sz:330,H:4.3}];
+const W=.8,SEG_X=12,SEG_Y=56;
+let banners=[];
+function build(){
+ banners=data.map((d,i)=>{
+  const cv=document.createElement("canvas");cv.width=320;cv.height=960;
+  const ctx=cv.getContext("2d");
+  const g=ctx.createLinearGradient(0,0,0,960);g.addColorStop(0,d.c1);g.addColorStop(1,d.c2);
+  ctx.fillStyle=g;ctx.fillRect(0,0,320,960);
+  ctx.globalAlpha=.12;ctx.fillStyle=d.c2;
+  for(let k=0;k<14;k++){ctx.save();ctx.translate((k*61)%320,(k*113)%960);ctx.rotate(k*.8);ctx.beginPath();ctx.ellipse(0,0,80,24,0,0,7);ctx.fill();ctx.restore()}
+  ctx.globalAlpha=1;ctx.fillStyle="rgba(7,57,118,.28)";ctx.fillRect(0,960*.93,320,960*.07);
+  ctx.save();ctx.translate(165,610);ctx.rotate(-Math.PI/2);ctx.fillStyle=d.t;
+  ctx.font='800 '+d.sz+'px "Bricolage Grotesque","Arial Black",Arial,sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";
+  const wmax=820;let m=ctx.measureText(d.n).width;if(m>wmax){ctx.font='800 '+Math.floor(d.sz*wmax/m)+'px "Bricolage Grotesque","Arial Black",Arial,sans-serif'}
+  ctx.fillText(d.n,0,0);ctx.restore();
+  const tex=new THREE.CanvasTexture(cv);tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  const geo=new THREE.PlaneGeometry(W,d.H,SEG_X,SEG_Y);
+  const mat=new THREE.MeshStandardMaterial({map:tex,side:THREE.DoubleSide,roughness:.8,metalness:.04,transparent:true});
+  const mesh=new THREE.Mesh(geo,mat);
+  mesh.position.x=(i-1)*.95;mesh.position.y=Hv/2+.3-d.H/2;
+  scene.add(mesh);
+  const by=mesh.position.y;
+  gsap.from(mesh.position,{y:by+1.3,duration:1.5,delay:i*.18,ease:"power3.out"});
+  gsap.from(mat,{opacity:0,duration:1.5,delay:i*.18,ease:"power3.out"});
+  return{mesh,geo,mat,H:d.H,phase:i*1.7,baseX:mesh.position.x,baseY:by};
+ });
+}
+const ready=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"')]).catch(()=>{}):Promise.resolve();
+ready.then(build);
+let scrollAccum=0,lastY=scrollY,wind={v:.38},targetWind=.38,visible=true;
+addEventListener("scroll",()=>{const y=scrollY;scrollAccum+=Math.abs(y-lastY);lastY=y},{passive:true});
+addEventListener("mousemove",e=>{if(rm)return;
+ const nx=(e.clientX/innerWidth-.5)*2,ny=(e.clientY/innerHeight-.5)*2;
+ gsap.to(camera.position,{x:nx*.35,y:-ny*.18,duration:1.3,ease:"power3.out",overwrite:true});
+ banners.forEach((b,i)=>{const dp=.05+i*.03;gsap.to(b.mesh.position,{x:b.baseX+nx*dp,y:b.baseY-ny*dp*.7,duration:1.5-i*.12,ease:"power3.out",overwrite:true})});
+},{passive:true});
+addEventListener("resize",()=>{renderer.setSize(box.clientWidth,box.clientHeight);fit();banners.forEach(b=>{b.baseY=Hv/2+.3-b.H/2;gsap.set(b.mesh.position,{y:b.baseY})})});
+if("IntersectionObserver"in window)new IntersectionObserver(en=>{visible=en[0].isIntersecting}).observe(box);
+const clock=new THREE.Clock();
+gsap.ticker.add(()=>{
+ if(!visible||!banners.length)return;
+ const t=clock.getElapsedTime();
+ targetWind=gsap.utils.clamp(.32,2.1,.38+scrollAccum*.015);scrollAccum*=.9;
+ wind.v+=(targetWind-wind.v)*.045;
+ banners.forEach(b=>{
+  const pos=b.geo.attributes.position,H=b.H;
+  if(!b.vBaseX){b.vBaseX=Float32Array.from({length:pos.count},(_,i)=>pos.getX(i));b.vBaseZ=Float32Array.from({length:pos.count},(_,i)=>pos.getZ(i))}
+  for(let i=0;i<pos.count;i++){
+   const y=pos.getY(i),tt=Math.max(0,(H/2-y)/H),amp=.17*Math.pow(tt,1.6)*wind.v*(rm?.3:1);
+   pos.setX(i,b.vBaseX[i]+amp*Math.sin(y*3.1+t*1.15+b.phase));
+   pos.setZ(i,b.vBaseZ[i]+amp*.65*Math.sin(y*3.9+t*.95+b.phase+1.3));
+  }
+  pos.needsUpdate=true;b.geo.computeVertexNormals();
+ });
+ camera.lookAt(0,0,0);renderer.render(scene,camera);
+});
 })();
 </script>
 </body>
